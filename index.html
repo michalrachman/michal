@@ -15,12 +15,14 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#15162a;--surface:#1e2038;--ink:#eae6f7;--text:#c9cce0;--muted:#a2a7c4;--lilac:#2a2650;--lilac-2:#1e2038;--teal:#1d3a3c;--teal-2:#6cc0b7;--btn:#6cc0b7;--btn-ink:#10172e;--line:#2d3050;--hero-a:#2a2650;--hero-b:#1d3a3c}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Assistant",Arial,sans-serif;font-size:19px;line-height:1.85;font-weight:400}
+body{position:relative;isolation:isolate;margin:0;background:var(--bg);color:var(--text);font-family:"Assistant",Arial,sans-serif;font-size:19px;line-height:1.85;font-weight:400}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets/leaves-background.webp") center/cover no-repeat;opacity:.06;pointer-events:none}
 h1,h2,h3{font-family:"Rubik",Arial,sans-serif;font-weight:400;color:var(--ink);line-height:1.35;margin:0 0 .6em}
 :focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:0 24px}
 header.hero{background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 100%);padding:60px 0 72px;border-radius:0 0 48px 48px}
-.hero .wrap{display:grid;justify-items:center;text-align:center}
+.hero .wrap{display:grid;justify-items:center;text-align:center;position:relative}
+.hero-portrait{display:block;width:min(220px,55vw);height:auto;margin:0 auto 18px;filter:drop-shadow(0 18px 22px rgba(31,42,82,.14));-webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 42%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 50% 42%,#000 58%,transparent 100%)}
 .name{font-size:38px;color:var(--ink);margin-bottom:12px;font-weight:700;letter-spacing:.5px}
 .hero h1{font-size:clamp(2rem,5.5vw,3.2rem);width:min(100%,624px);margin-bottom:14px}
 .hero p{font-size:1.25rem;width:min(100%,600px);margin:0 0 12px;color:var(--text);letter-spacing:.3px}
@@ -31,17 +33,21 @@ h2{font-size:clamp(1.6rem,4vw,2.1rem)}
 .about .wrap{max-width:700px}
 .about p{margin:0 0 22px;font-weight:700;letter-spacing:.15px}
 .about p:last-child{margin-bottom:0}
-.about .experience{font-style:italic;box-shadow:-6px 4px 12px 0 color-mix(in srgb,var(--hero-a) 25%,transparent)}
 .service-layout h2,.contact h2{font-weight:700;text-align:center}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
-.service-card{padding:28px;border-radius:24px;background:var(--lilac)}
+.service-card{padding:28px;border-radius:24px;background:var(--lilac);text-align:center}
 .service-card--featured{background:var(--teal)}
 .service-card--adaptation{background:var(--hero-a);color:var(--bg);text-align:center}
 .service-card--application,.service-card--portfolio{background:var(--hero-b)}
 .service-card--consulting,.service-card--interview,.service-card--featured h3,.service-card--application h3,.service-card--portfolio h3{text-align:center}
-.services h3{font-size:1.2rem}
-.service-card:not(.service-card--interview) h3{font-weight:700}
+.services .service-card:nth-child(odd){background:var(--teal)}
+.services .service-card:nth-child(even){background:var(--lilac)}
+.services h3{font-size:1.2rem;font-weight:700}
 .services p{margin:0;font-size:1rem;line-height:1.7;color:var(--text)}
+.testimonials{padding-block:24px 68px}
+.testimonials .wrap{max-width:900px;text-align:center}
+.testimonials picture,.testimonials img{display:block;width:100%}
+.testimonials img{height:auto;border-radius:24px}
 .contact .wrap{background:var(--lilac-2);border:1px solid var(--line);border-radius:32px;padding:48px 28px 15px;text-align:center}
 .contact h2{margin-bottom:13.8px}
 .contact-links{display:grid;justify-items:center;gap:8.5px;margin:0}
@@ -57,7 +63,6 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   .about{padding-block:61px 75px}
   .about .wrap{padding-bottom:28px}
   .about h2{margin-bottom:16.8px}
-  .about .experience{min-height:182px;margin-inline:-11px 33px}
   #services{padding-block:89px 12px}
   .service-layout{padding-inline:9px 39px}
   .service-layout h2{margin-bottom:16.6px}
@@ -72,6 +77,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
 }
 @media (min-width:900px){
   header.hero{padding:85px 0 96px}
+  .hero-portrait{position:absolute;left:-190px;top:-36px;width:270px;margin:0}
   .hero .wrap{grid-template-rows:61px auto auto auto;justify-items:start;text-align:start}
   .name{margin:0;margin-inline-start:310px}
   .hero h1{margin-inline-start:152px}
@@ -80,8 +86,11 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   .about{padding-top:84px;padding-bottom:0}
   .about h2{margin-bottom:7px}
   .about p{margin-inline:-7px 7px}
-  .about p:last-child{margin-inline:-14px 14px}
   #services{padding-top:70px}
+}
+@media (900px <= width < 1200px){
+  .hero-portrait{left:0;width:200px}
+  .hero h1{width:min(100%,500px)}
 }
   .wa-float {
   position: fixed;
@@ -111,15 +120,25 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   fill: #1f2a52;
   flex-shrink: 0;
 }
+.wa-label-mobile{display:none}
 @media (max-width: 600px) {
-  .wa-float { padding: 14px; }
-  .wa-float span { display: none; } /* בנייד נשאר רק האייקון */
+  header.hero{padding:34px 0 44px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) min(38vw,146px);grid-template-areas:"name portrait" "headline portrait" "subtitle portrait" "cta cta";column-gap:8px;justify-items:stretch;text-align:right;align-items:center}
+  .hero-portrait{grid-area:portrait;width:100%;margin:0;align-self:center}
+  .name{grid-area:name;font-size:clamp(1.7rem,7vw,2.1rem);margin:0;text-align:right}
+  .hero h1{grid-area:headline;width:auto;font-size:clamp(1.4rem,5.4vw,1.9rem);margin:0 0 8px;text-align:right}
+  .hero p{grid-area:subtitle;width:auto;font-size:1rem;margin:0 0 8px;text-align:right}
+  .btn{grid-area:cta;justify-self:center;margin-top:12px}
+  .wa-float { padding: 10px 12px; gap: 7px; }
+  .wa-float .wa-label-desktop{display:none}
+  .wa-float .wa-label-mobile{display:inline;font-size:.75rem;line-height:1.2}
 }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
+    <img class="hero-portrait" src="assets/michal-portrait.webp" alt="מיכל רחמן" width="1500" height="1500">
     <div class="name">מיכל רחמן</div>
     <h1>ליווי מקצועי בתהליך הקבלה לתואר השני בפסיכולוגיה</h1>
     <p>אני מאמינה בליווי אישי ומכיל, יחד נוכל להגיע למטרה שלך.</p>
@@ -133,7 +152,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <h2>נעים להכיר!</h2>
     <p>שמי מיכל, בוגרת תואר שני בפסיכולוגיה רפואית וחוקרת, בעלת ניסיון בניהול מחקר קליני בגרייה מוחית (Deep TMS) על אוכלוסייה המתמודדת עם אובדנות ובבתי חולים פסיכיאטריים, ומטפלת מוסמכת בשיטת EMDR שלב 1.</p>
     <p>מתוך תשוקה אמיתית למקצוע, ומתוך רצון לעזור לבאים אחריי, זו השנה הרביעית שבה אני מציעה את עזרתי המקצועית בליווי בוגרי תואר ראשון במסע שלהם לתואר השני בפסיכולוגיה, במגוון המגמות הטיפוליות: פסיכולוגיה קלינית, פסיכולוגיה רפואית, שיקומית, חינוכית והתפתחותית, בארץ ובחו"ל, ולמסלולי ההסבה לעבודה סוציאלית קלינית.</p>
-    <p class="experience">יש לי ניסיון רב ומוצלח עם מועמדים בכל טווח הנתונים, ובהגשה לוועדות חריגים בשלל המגמות במוסדות השונים. בין אם זו השנה הראשונה ובין אם אתם ניגשים חוזרים, אשמח לעזור לכם למצוא את האסטרטגיה הנכונה ביותר עבורכם, כל הדרך עד לקבלה לתואר שני טיפולי.</p>
+    <p>יש לי ניסיון רב ומוצלח עם מועמדים בכל טווח הנתונים, ובהגשה לוועדות חריגים בשלל המגמות במוסדות השונים. בין אם זו השנה הראשונה ובין אם אתם ניגשים חוזרים, אשמח לעזור לכם למצוא את האסטרטגיה הנכונה ביותר עבורכם, כל הדרך עד לקבלה לתואר שני טיפולי.</p>
   </div>
 </section>
 
@@ -142,13 +161,24 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <h2>השירותים שאני מציעה</h2>
     <div class="services">
       <div class="service-card service-card--featured"><h3>עזרה בכתיבת התיאור העצמי</h3><p>עריכה, עזרה בניסוח וליווי עד ההגשה.</p></div>
-      <div class="service-card"><h3>עזרה בשדרוג התיאור העצמי במסמך קיים</h3><p>חידוד ושיפור של מסמכים לניגשים חוזרים או בכלל</p></div>
-      <div class="service-card service-card--adaptation"><h3>התאמת המסמכים למגמות השונות</h3><p>התאמה של מסמך לדרישות כל מוסד ומגמה</p></div>
+      <div class="service-card"><h3>עזרה בשדרוג התיאור העצמי במסמך קיים</h3><p>חידוד ושיפור של מסמכים לניגשים חוזרים או בכלל.</p></div>
+      <div class="service-card service-card--adaptation"><h3>התאמת המסמכים למגמות השונות</h3><p>התאמה של מסמך לדרישות כל מוסד ומגמה.</p></div>
       <div class="service-card service-card--application"><h3>עזרה בהגשה לוועדות חריגים</h3><p>עריכה של מכתב לוועדות חריגים, עזרה בניסוח וליווי עד ההגשה.</p></div>
-      <div class="service-card service-card--consulting"><h3>ייעוץ אקדמי מקצועי</h3><p>ליווי והכנה מלאה לריאיונות אישיים וקבוצתיים.</p></div>
-      <div class="service-card service-card--portfolio"><h3>שיפור "תיק המועמד" וייעוץ לקראת הגשות</h3><p>ראייה כוללת של נתוני ההגשה- ציון מתא"ם, ממוצע תואר המלצות וניסיון</p></div>
+      <div class="service-card service-card--consulting"><h3>ייעוץ אקדמי מקצועי</h3><p>ייעוץ מקצועי מתוך ידע נרחב בתהליך הקבלה ועם המוסדות האקדמיים, מתוך ניסיון של שנים בליווי מועמדים.</p></div>
+      <div class="service-card service-card--portfolio"><h3>שיפור "תיק המועמד" וייעוץ לקראת הגשות</h3><p>ראייה כוללת של נתוני ההגשה- ציון מתא"ם, ממוצע תואר המלצות וניסיון.</p></div>
       <div class="service-card service-card--interview"><h3>הכנה לריאיונות</h3><p>ליווי והכנה מלאה לראיונות אישיים וקבוצתיים, כולל פגישת סימולציה מלאה והתאמה אישית על פי מגמה ומוסד.</p></div>
+      <div class="service-card"><h3>ליווי אישי ומכיל</h3><p>זמינות, מענה אנושי אישי וחם.</p></div>
+      <div class="service-card"><h3>בניית אסטרטגיית הגשה אישית</h3><p>בניית אסטרטגיה מותאמת אישית לנתוני המועמד במטרה להגיע לקבלה המיוחלת.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials" aria-label="המלצות לקוחות">
+  <div class="wrap">
+    <picture>
+      <source media="(max-width:899px)" srcset="assets/testimonials-mobile.webp">
+      <img src="assets/testimonials-desktop.webp" alt="המלצות לקוחות על הליווי המקצועי" loading="lazy">
+    </picture>
   </div>
 </section>
 
@@ -170,7 +200,8 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.25.69-1.43 1.32-1.97 1.4-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.25.58.84 2.01.91 2.16.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.3-.12.58.16.29.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.93.29.14.48.22.55.34.07.12.07.7-.18 1.39z"/>
   </svg>
-  <span>דברו איתי בוואטסאפ</span>
+  <span class="wa-label-desktop">דברו איתי בוואטסאפ</span>
+  <span class="wa-label-mobile">לשליחת וואטסאפ אליי</span>
 </a>
 </body>
 </html>
