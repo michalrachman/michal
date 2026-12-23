@@ -48,15 +48,36 @@ h2{font-size:clamp(1.6rem,4vw,2.1rem)}
 .testimonials .wrap{max-width:900px;text-align:center}
 .testimonials picture,.testimonials img{display:block;width:100%}
 .testimonials img{height:auto;border-radius:24px}
+.publications .wrap{max-width:900px}
+.publications-grid{max-width:900px;margin:0 auto}
+.publication-card{padding:28px;border-radius:24px;background:var(--teal);text-align:center}
+.publication-image{display:block;margin-bottom:20px}
+.publication-image img{display:block;width:100%;height:auto;border-radius:14px}
+.publication-card h3{max-width:760px;margin:0 auto 14px;font-size:1.2rem;font-weight:700}
+.publication-link{display:inline-grid;place-items:center;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700}
+.publication-link:hover{outline:2px solid var(--teal-2);outline-offset:2px}
 .contact .wrap{background:var(--lilac-2);border:1px solid var(--line);border-radius:32px;padding:48px 28px 15px;text-align:center}
 .contact h2{margin-bottom:13.8px}
-.contact-links{display:grid;justify-items:center;gap:8.5px;margin:0}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:0 auto 22px;text-align:right}
+.contact-form label{display:grid;gap:4px;color:var(--ink);font-size:1rem;font-weight:700}
+.contact-form input,.contact-form textarea{width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:inherit}
+.contact-form textarea{min-height:76px;resize:none}
+.contact-field--message{grid-column:1/-1}
+.contact-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.contact-form .btn{border:0;font:inherit;cursor:pointer}
+.contact-whatsapp{display:inline-grid;place-items:center;min-height:62px;padding:10px 18px;border-radius:999px;background:var(--teal);color:var(--ink);text-decoration:none;font-weight:700}
+.contact-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.88rem;text-align:center}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0;direction:ltr}
 a.mail{display:grid;place-items:center;width:min(100%,var(--link-width));min-height:var(--link-height);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:1.15rem;font-weight:600;overflow-wrap:anywhere}
 a.mail:hover{border-color:var(--teal-2)}
 .mail--phone{--link-width:157px;--link-height:60px}
 .mail--email{--link-width:303px;--link-height:59px}
-a.mail--linkedin{--link-width:366px;--link-height:53px;font-size:1rem;line-height:1.25}
-.mail--linkedin span{background:var(--surface);color:var(--ink)}
+.contact-email-short{display:none}
+.contact-email-full{display:inline}
+a.mail--linkedin{width:auto;min-width:48px;min-height:48px;padding:5px 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.linkedin-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center 25%;background:var(--lilac)}
+.linkedin-label{font-size:.9rem;font-weight:700;white-space:nowrap}
+.linkedin-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#0a66c2;color:#fff;font-family:Arial,sans-serif;font-size:19px;font-weight:700;line-height:1;letter-spacing:-1px}
 footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
 @media (580px <= width < 900px){
   header.hero{padding-bottom:53px}
@@ -123,15 +144,42 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .wa-label-mobile{display:none}
 @media (max-width: 600px) {
   header.hero{padding:34px 0 44px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr) min(38vw,146px);grid-template-areas:"name portrait" "headline portrait" "subtitle portrait" "cta cta";column-gap:8px;justify-items:stretch;text-align:right;align-items:center}
-  .hero-portrait{grid-area:portrait;width:100%;margin:0;align-self:center}
-  .name{grid-area:name;font-size:clamp(1.7rem,7vw,2.1rem);margin:0;text-align:right}
-  .hero h1{grid-area:headline;width:auto;font-size:clamp(1.4rem,5.4vw,1.9rem);margin:0 0 8px;text-align:right}
-  .hero p{grid-area:subtitle;width:auto;font-size:1rem;margin:0 0 8px;text-align:right}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "portrait" "headline" "subtitle" "cta";justify-items:center;text-align:center;align-items:center}
+  .hero-portrait{grid-area:portrait;width:min(165px,45vw);margin:0 auto 12px;align-self:center}
+  .name{grid-area:name;font-size:clamp(1.7rem,7vw,2.1rem);margin:0;text-align:center}
+  .hero h1{grid-area:headline;width:min(100%,624px);font-size:clamp(1.6rem,6vw,2rem);margin:0 0 8px;text-align:center}
+  .hero p{grid-area:subtitle;width:min(100%,600px);font-size:1rem;margin:0 0 8px;text-align:center}
   .btn{grid-area:cta;justify-self:center;margin-top:12px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .service-card{padding:18px 12px}
+  .services h3{font-size:1rem}
+  .services p{font-size:.9rem}
+  .publication-card{padding:18px}
+  .contact .wrap{padding-inline:18px}
+  .contact-form{grid-template-columns:1fr;gap:10px}
+  .contact-field--message{grid-column:auto}
+  .contact-links{gap:6px}
+  .mail--phone{--link-width:112px;--link-height:48px}
+  .mail--email{--link-width:72px;--link-height:48px}
+  .contact-email-full{display:none}
+  .contact-email-short{display:inline}
+  .contact-links a.mail{padding:6px 8px;font-size:.76rem}
+  .contact-links a.mail--linkedin{width:auto;padding:5px 6px;gap:4px}
+  .linkedin-avatar{width:24px;height:24px}
+  .linkedin-label{font-size:.72rem}
+  .linkedin-mark{width:22px;height:22px;font-size:15px}
   .wa-float { padding: 10px 12px; gap: 7px; }
   .wa-float .wa-label-desktop{display:none}
   .wa-float .wa-label-mobile{display:inline;font-size:.75rem;line-height:1.2}
+}
+@media (max-width: 360px) {
+  .contact-links{gap:4px}
+  .mail--phone{--link-width:98px}
+  .mail--email{--link-width:60px}
+  .contact-links a.mail--linkedin{padding:4px;gap:3px}
+  .linkedin-label{font-size:.66rem}
+  .linkedin-avatar{display:none}
+  .linkedin-mark{width:20px;height:20px}
 }
 </style>
 </head>
@@ -182,14 +230,52 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   </div>
 </section>
 
+<section id="publications" class="publications" aria-labelledby="publications-title">
+  <div class="wrap service-layout">
+    <h2 id="publications-title">פרסומים מדעיים</h2>
+    <div class="publications-grid">
+      <article class="publication-card">
+        <a class="publication-image" href="https://www.tmsjournal.org/article/S3050-5291(25)00021-2/fulltext" target="_blank" rel="noopener noreferrer" aria-label="פתיחת המאמר המדעי">
+          <img src="assets/scientific-publication.webp" alt="תצוגת המאמר: Efficacy and Safety of Accelerated Deep TMS for Depressed Patients With Active Suicidality, כולל רשימת הכותבים">
+        </a>
+        <h3 lang="en" dir="ltr">5 - Efficacy and Safety of Accelerated Deep TMS for Depressed Patients With Active Suicidality</h3>
+        <a class="publication-link" href="https://www.tmsjournal.org/article/S3050-5291(25)00021-2/fulltext" target="_blank" rel="noopener noreferrer">לקריאת המאמר</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <h2>מוזמנים ליצור קשר</h2>
-    <p class="contact-links" dir="ltr">
+    <div class="contact-links" dir="ltr">
       <a class="mail mail--phone" href="tel:+972547298405">054-7298405</a>
-      <a class="mail mail--email" href="mailto:Michal.rachman@gmail.com">Michal.rachman@gmail.com</a>
-      <a class="mail mail--linkedin" href="https://www.linkedin.com/in/michal-rachman-8069851b2"><span>www.linkedin.com/in/michal-rachman-8069851b2</span></a>
-    </p>
+      <a class="mail mail--email" href="mailto:Michal.rachman@gmail.com"><span class="contact-email-full">Michal.rachman@gmail.com</span><span class="contact-email-short">דוא"ל</span></a>
+      <a class="mail mail--linkedin" href="https://www.linkedin.com/in/michal-rachman-8069851b2" target="_blank" rel="noopener" aria-label="לצפייה בפרופיל LinkedIn של מיכל רחמן">
+        <img class="linkedin-avatar" src="assets/michal-portrait.webp" alt="">
+        <span class="linkedin-label">LinkedIn שלי</span>
+        <span class="linkedin-mark" aria-hidden="true">in</span>
+      </a>
+    </div>
+    <form class="contact-form" id="contact-form">
+      <label for="contact-name">שם מלא
+        <input id="contact-name" name="name" autocomplete="name" required>
+      </label>
+      <label for="contact-email">כתובת דוא"ל
+        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <label for="contact-phone">טלפון
+        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+      </label>
+      <label class="contact-field--message" for="contact-message">איך אפשר לעזור?
+        <textarea id="contact-message" name="message" rows="2" required></textarea>
+      </label>
+      <div class="contact-actions">
+        <button class="btn" type="submit">שליחת פרטים במייל</button>
+        <a class="contact-whatsapp" href="https://wa.me/+972547298405?text=היי,%20אשמח%20לפרטים%20על%20ליווי%20וייעוץ%20לתואר%20שני%20בפסיכולוגיה" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a>
+      </div>
+      <p class="contact-note">בלחיצה על שליחת פרטים במייל תיפתח הודעת מייל מוכנה לשליחה.</p>
+    </form>
   </div>
 </section>
 </main>
@@ -203,5 +289,20 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
   <span class="wa-label-desktop">דברו איתי בוואטסאפ</span>
   <span class="wa-label-mobile">לשליחת וואטסאפ אליי</span>
 </a>
+<script>
+document.querySelector("#contact-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const body = [
+    `שם: ${formData.get("name")}`,
+    `דוא"ל: ${formData.get("email")}`,
+    `טלפון: ${formData.get("phone") || "לא נמסר"}`,
+    "",
+    `הודעה: ${formData.get("message")}`
+  ].join("\n");
+  const subject = encodeURIComponent("פנייה חדשה מהאתר");
+  window.location.href = `mailto:Michal.rachman@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+});
+</script>
 </body>
 </html>
